@@ -66,7 +66,6 @@
     <a name="circuitnamedboxfixedsize" val="true"/>
     <a name="clabelup" val="north"/>
     <a name="simulationFrequency" val="1.0"/>
-    <comp loc="(540,180)" name="ALU_8_bit"/>
   </circuit>
   <circuit name="NOT_NOR">
     <a name="appearance" val="logisim_evolution"/>
@@ -4804,5 +4803,125 @@
     <wire from="(970,330)" to="(1150,330)"/>
     <wire from="(970,330)" to="(970,1050)"/>
     <wire from="(970,70)" to="(970,330)"/>
+  </circuit>
+  <circuit name="memory_bit">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="memory_bit"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(150,200)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="Input"/>
+    </comp>
+    <comp lib="0" loc="(150,240)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="Write"/>
+    </comp>
+    <comp lib="0" loc="(450,200)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Q"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(230,220)" name="NOT Gate"/>
+    <comp loc="(450,200)" name="SR_flip_flop"/>
+    <wire from="(150,200)" to="(160,200)"/>
+    <wire from="(150,240)" to="(230,240)"/>
+    <wire from="(160,200)" to="(160,220)"/>
+    <wire from="(160,200)" to="(230,200)"/>
+    <wire from="(160,220)" to="(200,220)"/>
+  </circuit>
+  <circuit name="SR_flip_flop">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="SR_flip_flop"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(230,220)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="0" loc="(230,240)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="R"/>
+    </comp>
+    <comp lib="0" loc="(230,260)" name="Pin">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="Clock"/>
+    </comp>
+    <comp lib="0" loc="(290,220)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Q"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="5" loc="(240,210)" name="S-R Flip-Flop">
+      <a name="appearance" val="logisim_evolution"/>
+    </comp>
+  </circuit>
+  <circuit name="Fetch_Execute_Clock">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="Fetch_Execute_Clock"/>
+    <a name="circuitnamedboxfixedsize" val="true"/>
+    <a name="simulationFrequency" val="1.0"/>
+    <comp lib="0" loc="(200,260)" name="Clock">
+      <a name="appearance" val="NewPins"/>
+      <a name="label" val="Pulse_Generator"/>
+    </comp>
+    <comp lib="0" loc="(680,250)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Fetch"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(680,280)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Fetch_write"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(680,350)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Execute"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(680,380)" name="Pin">
+      <a name="appearance" val="classic"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="Execute_write"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="1" loc="(330,110)" name="NOT Gate"/>
+    <comp lib="1" loc="(390,180)" name="NOT Gate">
+      <a name="facing" val="west"/>
+    </comp>
+    <comp loc="(560,90)" name="memory_bit"/>
+    <comp loc="(680,280)" name="AND_NOR"/>
+    <comp loc="(680,380)" name="AND_NOR"/>
+    <wire from="(200,260)" to="(250,260)"/>
+    <wire from="(250,110)" to="(250,260)"/>
+    <wire from="(250,110)" to="(300,110)"/>
+    <wire from="(250,260)" to="(250,400)"/>
+    <wire from="(250,260)" to="(310,260)"/>
+    <wire from="(250,400)" to="(460,400)"/>
+    <wire from="(290,180)" to="(370,180)"/>
+    <wire from="(290,90)" to="(290,180)"/>
+    <wire from="(290,90)" to="(340,90)"/>
+    <wire from="(310,260)" to="(310,300)"/>
+    <wire from="(310,300)" to="(460,300)"/>
+    <wire from="(330,110)" to="(340,110)"/>
+    <wire from="(370,180)" to="(370,250)"/>
+    <wire from="(370,180)" to="(390,180)"/>
+    <wire from="(370,250)" to="(370,280)"/>
+    <wire from="(370,250)" to="(680,250)"/>
+    <wire from="(370,280)" to="(460,280)"/>
+    <wire from="(420,180)" to="(440,180)"/>
+    <wire from="(440,180)" to="(440,350)"/>
+    <wire from="(440,180)" to="(590,180)"/>
+    <wire from="(440,350)" to="(440,380)"/>
+    <wire from="(440,350)" to="(680,350)"/>
+    <wire from="(440,380)" to="(460,380)"/>
+    <wire from="(560,90)" to="(590,90)"/>
+    <wire from="(590,90)" to="(590,180)"/>
   </circuit>
 </project>
