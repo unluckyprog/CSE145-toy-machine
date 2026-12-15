@@ -1,0 +1,10 @@
+Final Term Project
+
+Member1_Name: Tushar Kumar  
+Member1_ERP: 37069
+
+Member2_Name: Avesh Kumar
+Member2_ERP: 35762
+
+Github Repo URL: https://github.com/unluckyprog/CSE145-toy-machine.git
+Final Commit Hash: 054b9f61a8cc21548af7e71e7f9a1452effc8ba9
